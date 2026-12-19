@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.env*
+*.env
+*.db*
+*.pkl
+*.egg-info/
+cache/
+data/
+docs/
+proxy/
+.pytest_cache/
+/tests/.tmp/

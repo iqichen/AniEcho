@@ -1,0 +1,22 @@
+[Unit]
+Description=AniEcho Kizashi forecast publisher
+After=local-fs.target
+
+[Service]
+User=aniheat
+WorkingDirectory=/home/aniheat/AniEcho
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=OMP_NUM_THREADS=1
+ExecStart=/home/aniheat/aniheat/.venv/bin/python -u -m kizashi --watch
+Restart=on-failure
+RestartSec=15
+UMask=0077
+Nice=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/home/aniheat/AniEcho/data /home/aniheat/AniEcho/cache /home/aniheat/AniDB/data
+
+[Install]
+WantedBy=multi-user.target
